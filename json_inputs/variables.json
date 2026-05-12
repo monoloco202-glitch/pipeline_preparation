@@ -1,0 +1,18 @@
+[
+  {
+    "variable": "ENCUVE",
+    "type_de_valeur": "flag_conduite"
+  },
+  {
+    "variable": "DTSAT",
+    "type_de_valeur": "instant"
+  },
+  {
+    "variable": "NCUVE",
+    "type_de_valeur": "niveau",
+    "valeur": 0.0,
+    "quantite": "niveau",
+    "unité": "m",
+    "unité_edf": "m"
+  }
+]

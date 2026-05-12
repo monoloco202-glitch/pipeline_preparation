@@ -1,0 +1,14 @@
+{
+  "variable": "ENCUVE",
+  "type": "classification",
+  "description": "État cuve dérivé du niveau NCUVE",
+  "base_variable": "NCUVE",
+  "classes": [
+    { "code": 0, "condition": "NCUVE < COTEBDC" },
+    { "code": 1, "condition": "NCUVE > COTEBDC ∧ NCUVE < COTEBBC" },
+    { "code": 2, "condition": "NCUVE > COTEBBC ∧ NCUVE < COTEBC" },
+    { "code": 3, "condition": "NCUVE > COTEBC ∧ NCUVE < COTEHBC" },
+    { "code": 4, "condition": "NCUVE > COTEHBC ∧ NCUVE < COTESDD" },
+    { "code": 5, "condition": "NCUVE > COTESDD" }
+  ]
+}

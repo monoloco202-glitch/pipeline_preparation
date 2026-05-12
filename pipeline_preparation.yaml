@@ -1,0 +1,47 @@
+# ==================================================
+# Pipeline de préparation des données N4_TRANS
+# ==================================================
+
+project:
+  name: N4_TRANS
+  local_workdir: transitoire
+
+files:
+  dat_input: N4_TRANS.dat
+  dat_output: N4_TRANS.dat
+  pospro_output: pospro_calcul.dat
+
+paths:
+  modules_dir: modules
+  json_inputs: json_inputs
+  output_json: keys_criteres_mathematiques.json
+  output_json_resolus: keys_criteres_mathematiques_resolus.json
+
+pospro:
+  header: |
+    *SYNTAXE_C3 : This means this input deck is written in C3 syntaxe
+    *
+    *@datablock : N4_geom_monovol_AB18B0012161NT007.dat
+    READ RESULT 21;
+    ********************************************
+  footer: |
+    ********************************************
+    GNUPLOT ALL;
+    OPTION HIDE _?;
+
+steps:
+  - name: mise_en_forme
+    script: mise_en_forme.py
+    description: "Formatage et validation syntaxique du .dat"
+
+  - name: gen_keys
+    script: gen_keys.py
+    description: "Extraction des clés KI/KR et critères mathématiques"
+
+  - name: resolution_variables
+    script: resolution_variables.py
+    description: "Résolution des variables intermédiaires"
+
+  - name: gen_pospro
+    script: gen_pospro.py
+    description: "Génération du fichier pospro_calcul.dat depuis XUSER"
